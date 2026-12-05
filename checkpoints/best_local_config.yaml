@@ -1,0 +1,106 @@
+run_name: demo
+run_dir: runs
+seed: 7
+device: auto
+benchmark_device: true
+torch_threads: 0
+num_envs: 8
+vec_backend: serial
+iterations: 2500
+rollout_length: 256
+max_steps: 0
+checkpoint_interval: 20
+keep_checkpoints: 5
+resume: runs/demo/checkpoints/last.pt
+log_level: info
+ppo:
+  hidden_sizes:
+  - 128
+  - 128
+  activation: tanh
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.003
+  epochs: 4
+  minibatch_size: 512
+  max_grad_norm: 0.5
+  target_kl: 0.03
+  normalize_adv: true
+  lr_schedule: constant
+env:
+  dt: 0.1
+  substeps: 4
+  max_steps: 600
+  map:
+    generator: scatter
+    difficulty: medium
+    width: 64.0
+    height: 64.0
+    wall_thickness: 0.8
+    border_thickness: 0.8
+    num_obstacles: 14
+    obstacle_size:
+    - 3.0
+    - 10.0
+    obstacle_margin: 2.5
+    maze_cells: 8
+    open_ratio: 0.2
+    goal_radius: 2.4
+    start_goal_min_dist: 24.0
+    start_clearance: 3.0
+    heading_mode: random
+    boundary: true
+  car:
+    length: 4.4
+    width: 2.0
+    wheelbase: 2.6
+    max_speed: 10.0
+    max_reverse_speed: 4.0
+    accel: 6.0
+    brake: 10.0
+    drag: 0.55
+    max_steer: 0.5
+    steer_rate: 2.5
+    steer_return_rate: 3.5
+    throttle_rise: 4.0
+    throttle_release: 2.5
+    min_turn_speed: 0.4
+  observation:
+    num_rays: 24
+    sensor_range: 30.0
+    ray_fov_deg: 220.0
+    include_pose: true
+    include_velocity: true
+    include_prev_action: true
+    include_collision_flag: true
+  reward:
+    progress_scale: 2.0
+    goal_bonus: 20.0
+    collision_penalty: 20.0
+    step_penalty: 0.01
+    idle_penalty: 0.02
+    idle_speed_threshold: 0.8
+    stagnation_penalty: 0.5
+    stagnation_window: 25
+    stagnation_min_progress: 0.6
+    reverse_penalty: 0.0
+    success_speed_bonus: 0.0
+    clip_total: 0.0
+eval:
+  enabled: true
+  interval: 10
+  episodes: 12
+  difficulties:
+  - easy
+  - medium
+  deterministic: true
+  final_eval: true
+  final_episodes: 12
+  final_difficulties:
+  - easy
+  - medium
+  - hard
+  - extreme

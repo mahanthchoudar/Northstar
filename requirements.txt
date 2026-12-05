@@ -1,0 +1,10 @@
+# Core runtime dependencies
+numpy>=1.23
+torch>=2.0
+PyYAML>=6.0
+
+# Visualization (live dashboard, multi-car viewer)
+pygame-ce>=2.4
+
+# Testing
+pytest>=7.0

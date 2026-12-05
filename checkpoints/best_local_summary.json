@@ -1,0 +1,346 @@
+{
+  "run_dir": "runs/demo",
+  "iterations": 2500,
+  "total_steps": 5120000,
+  "elapsed_seconds": 760.37,
+  "steps_per_second": 6733.6,
+  "device": "cpu",
+  "num_envs": 8,
+  "vec_backend": "serial",
+  "obs_dim": 39,
+  "num_parameters": 22277,
+  "interrupted": false,
+  "best": {
+    "success_rate": 0.5416666666666666,
+    "mean_time": 22.27916666666667,
+    "iteration": 1960,
+    "version": 18,
+    "mean_efficiency": 0.8430346215674851
+  },
+  "best_history": [
+    {
+      "version": 1,
+      "iteration": 10,
+      "success_rate": 0.0,
+      "mean_time": 60.0,
+      "archive": "v0001_iter000010_success0.000.pt",
+      "timestamp": "2026-11-15T19:17:46"
+    },
+    {
+      "version": 2,
+      "iteration": 30,
+      "success_rate": 0.16666666666666666,
+      "mean_time": 37.03333333333333,
+      "archive": "v0002_iter000030_success0.167.pt",
+      "timestamp": "2026-11-15T19:17:54"
+    },
+    {
+      "version": 3,
+      "iteration": 70,
+      "success_rate": 0.25,
+      "mean_time": 30.84166666666667,
+      "archive": "v0003_iter000070_success0.250.pt",
+      "timestamp": "2026-11-15T19:18:07"
+    },
+    {
+      "version": 4,
+      "iteration": 310,
+      "success_rate": 0.2916666666666667,
+      "mean_time": 34.920833333333334,
+      "archive": "v0004_iter000310_success0.292.pt",
+      "timestamp": "2026-11-15T19:19:31"
+    },
+    {
+      "version": 5,
+      "iteration": 320,
+      "success_rate": 0.3333333333333333,
+      "mean_time": 34.762499999999996,
+      "archive": "v0005_iter000320_success0.333.pt",
+      "timestamp": "2026-11-15T19:19:34"
+    },
+    {
+      "version": 6,
+      "iteration": 330,
+      "success_rate": 0.3333333333333333,
+      "mean_time": 34.75833333333333,
+      "archive": "v0006_iter000330_success0.333.pt",
+      "timestamp": "2026-11-15T19:19:37"
+    },
+    {
+      "version": 7,
+      "iteration": 350,
+      "success_rate": 0.3333333333333333,
+      "mean_time": 32.358333333333334,
+      "archive": "v0007_iter000350_success0.333.pt",
+      "timestamp": "2026-11-15T19:19:44"
+    },
+    {
+      "version": 8,
+      "iteration": 370,
+      "success_rate": 0.375,
+      "mean_time": 32.737500000000004,
+      "archive": "v0008_iter000370_success0.375.pt",
+      "timestamp": "2026-11-15T19:19:51"
+    },
+    {
+      "version": 9,
+      "iteration": 390,
+      "success_rate": 0.375,
+      "mean_time": 32.704166666666666,
+      "archive": "v0009_iter000390_success0.375.pt",
+      "timestamp": "2026-11-15T19:19:57"
+    },
+    {
+      "version": 10,
+      "iteration": 440,
+      "success_rate": 0.375,
+      "mean_time": 30.27916666666667,
+      "archive": "v0010_iter000440_success0.375.pt",
+      "timestamp": "2026-11-15T19:20:15"
+    },
+    {
+      "version": 11,
+      "iteration": 450,
+      "success_rate": 0.4166666666666667,
+      "mean_time": 28.354166666666668,
+      "archive": "v0011_iter000450_success0.417.pt",
+      "timestamp": "2026-11-15T19:20:18"
+    },
+    {
+      "version": 12,
+      "iteration": 570,
+      "success_rate": 0.4583333333333333,
+      "mean_time": 30.795833333333334,
+      "archive": "v0012_iter000570_success0.458.pt",
+      "timestamp": "2026-11-15T19:22:10"
+    },
+    {
+      "version": 13,
+      "iteration": 760,
+      "success_rate": 0.4583333333333333,
+      "mean_time": 28.420833333333334,
+      "archive": "v0013_iter000760_success0.458.pt",
+      "timestamp": "2026-11-15T19:23:19"
+    },
+    {
+      "version": 14,
+      "iteration": 1040,
+      "success_rate": 0.4583333333333333,
+      "mean_time": 26.09166666666667,
+      "archive": "v0014_iter001040_success0.458.pt",
+      "timestamp": "2026-11-15T19:25:08"
+    },
+    {
+      "version": 15,
+      "iteration": 1280,
+      "success_rate": 0.4583333333333333,
+      "mean_time": 21.854166666666668,
+      "archive": "v0015_iter001280_success0.458.pt",
+      "timestamp": "2026-11-15T19:26:43"
+    },
+    {
+      "version": 16,
+      "iteration": 1600,
+      "success_rate": 0.5,
+      "mean_time": 26.179166666666664,
+      "archive": "v0016_iter001600_success0.500.pt",
+      "timestamp": "2026-11-15T19:28:44"
+    },
+    {
+      "version": 17,
+      "iteration": 1760,
+      "success_rate": 0.5,
+      "mean_time": 24.320833333333336,
+      "archive": "v0017_iter001760_success0.500.pt",
+      "timestamp": "2026-11-15T19:29:42"
+    },
+    {
+      "version": 18,
+      "iteration": 1960,
+      "success_rate": 0.5416666666666666,
+      "mean_time": 22.27916666666667,
+      "archive": "v0018_iter001960_success0.542.pt",
+      "timestamp": "2026-11-15T19:30:56"
+    }
+  ],
+  "final_metrics": {
+    "type": "iteration",
+    "iteration": 2500,
+    "total_steps": 5120000,
+    "time_elapsed": 759.19,
+    "steps_per_second": 6744.1,
+    "iteration_seconds": 0.304,
+    "num_envs": 8,
+    "vec_backend": "serial",
+    "device": "cpu",
+    "episodes": 400,
+    "episode_reward": 21.65341,
+    "success_rate": 0.26,
+    "collision_rate": 0.695,
+    "timeout_rate": 0.045,
+    "completion_time": 13.0005,
+    "path_length": 25.51397,
+    "final_distance": 21.71155,
+    "efficiency": 0.81108,
+    "policy_loss": -4e-05,
+    "value_loss": 41.01694,
+    "entropy": 0.72653,
+    "approx_kl": 0.0036,
+    "clip_fraction": 0.03723,
+    "learning_rate": 0.0003,
+    "explained_variance": 0.78862,
+    "reward_sum": 709.86859,
+    "best_success_rate": 0.54167,
+    "best_iteration": 1960,
+    "best_version": 18
+  },
+  "final_eval": {
+    "episodes": 48,
+    "success_rate": 0.16666666666666666,
+    "collision_rate": 0.3333333333333333,
+    "timeout_rate": 0.5,
+    "mean_reward": -4.307686385963303,
+    "mean_steps": 319.0833333333333,
+    "mean_time": 31.90833333333333,
+    "mean_path_length": 9.058536153248951,
+    "mean_final_distance": 29.289909383402986,
+    "mean_efficiency": 0.8822668887350973,
+    "difficulties": [
+      "easy",
+      "medium",
+      "hard",
+      "extreme"
+    ],
+    "episodes_per_difficulty": 12
+  },
+  "hardware": {
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "python": "3.14.3",
+    "torch": "2.15.0",
+    "cpu_count": 10,
+    "mps_available": true,
+    "cuda_available": false,
+    "cpu_brand": "Apple M5",
+    "memory_gb": 16.0
+  },
+  "config": {
+    "run_name": "demo",
+    "run_dir": "runs",
+    "seed": 7,
+    "device": "auto",
+    "benchmark_device": true,
+    "torch_threads": 0,
+    "num_envs": 8,
+    "vec_backend": "serial",
+    "iterations": 2500,
+    "rollout_length": 256,
+    "max_steps": 0,
+    "checkpoint_interval": 20,
+    "keep_checkpoints": 5,
+    "resume": "runs/demo/checkpoints/last.pt",
+    "log_level": "info",
+    "ppo": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "activation": "tanh",
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_ratio": 0.2,
+      "value_coef": 0.5,
+      "entropy_coef": 0.003,
+      "epochs": 4,
+      "minibatch_size": 512,
+      "max_grad_norm": 0.5,
+      "target_kl": 0.03,
+      "normalize_adv": true,
+      "lr_schedule": "constant"
+    },
+    "env": {
+      "dt": 0.1,
+      "substeps": 4,
+      "max_steps": 600,
+      "map": {
+        "generator": "scatter",
+        "difficulty": "medium",
+        "width": 64.0,
+        "height": 64.0,
+        "wall_thickness": 0.8,
+        "border_thickness": 0.8,
+        "num_obstacles": 14,
+        "obstacle_size": [
+          3.0,
+          10.0
+        ],
+        "obstacle_margin": 2.5,
+        "maze_cells": 8,
+        "open_ratio": 0.2,
+        "goal_radius": 2.4,
+        "start_goal_min_dist": 24.0,
+        "start_clearance": 3.0,
+        "heading_mode": "random",
+        "boundary": true
+      },
+      "car": {
+        "length": 4.4,
+        "width": 2.0,
+        "wheelbase": 2.6,
+        "max_speed": 10.0,
+        "max_reverse_speed": 4.0,
+        "accel": 6.0,
+        "brake": 10.0,
+        "drag": 0.55,
+        "max_steer": 0.5,
+        "steer_rate": 2.5,
+        "steer_return_rate": 3.5,
+        "throttle_rise": 4.0,
+        "throttle_release": 2.5,
+        "min_turn_speed": 0.4
+      },
+      "observation": {
+        "num_rays": 24,
+        "sensor_range": 30.0,
+        "ray_fov_deg": 220.0,
+        "include_pose": true,
+        "include_velocity": true,
+        "include_prev_action": true,
+        "include_collision_flag": true
+      },
+      "reward": {
+        "progress_scale": 2.0,
+        "goal_bonus": 20.0,
+        "collision_penalty": 20.0,
+        "step_penalty": 0.01,
+        "idle_penalty": 0.02,
+        "idle_speed_threshold": 0.8,
+        "stagnation_penalty": 0.5,
+        "stagnation_window": 25,
+        "stagnation_min_progress": 0.6,
+        "reverse_penalty": 0.0,
+        "success_speed_bonus": 0.0,
+        "clip_total": 0.0
+      }
+    },
+    "eval": {
+      "enabled": true,
+      "interval": 10,
+      "episodes": 12,
+      "difficulties": [
+        "easy",
+        "medium"
+      ],
+      "deterministic": true,
+      "final_eval": true,
+      "final_episodes": 12,
+      "final_difficulties": [
+        "easy",
+        "medium",
+        "hard",
+        "extreme"
+      ]
+    }
+  }
+}

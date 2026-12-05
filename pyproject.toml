@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "northstar"
+version = "1.0.0"
+description = "Autonomous driving reinforcement learning research platform: 2D car simulator, PPO, evaluation and dashboards."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Northstar contributors" }]
+dependencies = [
+  "numpy>=1.23",
+  "torch>=2.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+viz = ["pygame-ce>=2.4"]
+dev = ["pytest>=7.0"]
+all = ["pygame-ce>=2.4", "pytest>=7.0"]
+
+[project.scripts]
+northstar-train = "northstar.cli.train:main"
+northstar-eval = "northstar.cli.evaluate:main"
+northstar-watch = "northstar.cli.watch:main"
+northstar-dashboard = "northstar.cli.dashboard:main"
+northstar-benchmark = "northstar.cli.benchmark:main"
+northstar-report = "northstar.cli.report:main"
+
+[tool.setuptools.packages.find]
+include = ["northstar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: end-to-end CLI tests that spawn training subprocesses"]

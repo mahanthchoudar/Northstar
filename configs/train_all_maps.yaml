@@ -1,0 +1,67 @@
+# Train one policy on the whole map distribution.
+#
+# Every episode samples a difficulty from `difficulty_mix` (uniform), so a single
+# agent sees scatter maps, mixed maps and mazes. Evaluation still reports each
+# difficulty separately, which is what makes the generalisation curve readable.
+#
+#   northstar-train --config configs/train_all_maps.yaml --run-name all-maps
+#
+run_name: all-maps
+run_dir: runs
+seed: 7
+device: auto
+benchmark_device: true
+num_envs: 8
+vec_backend: subprocess
+iterations: 3000
+rollout_length: 256
+checkpoint_interval: 50
+keep_checkpoints: 5
+log_level: info
+
+env:
+  dt: 0.1
+  substeps: 4
+  max_steps: 600
+  map:
+    difficulty: custom                        # each episode applies its own preset
+    difficulty_mix: [easy, medium, hard, extreme]
+    width: 64.0
+    height: 64.0
+  observation:
+    num_rays: 24
+    sensor_range: 30.0
+    ray_fov_deg: 220.0
+  reward:
+    progress_scale: 2.0
+    goal_bonus: 20.0
+    collision_penalty: 20.0
+    timeout_penalty: 16.0     # harder maps stall more; keep freezing unattractive
+    step_penalty: 0.01
+    idle_penalty: 0.02
+    stagnation_penalty: 0.5
+    stagnation_window: 25
+
+ppo:
+  hidden_sizes: [128, 128]
+  activation: tanh
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.006
+  epochs: 4
+  minibatch_size: 512
+  max_grad_norm: 0.5
+  target_kl: 0.03
+  lr_schedule: linear
+
+eval:
+  enabled: true
+  interval: 50
+  episodes: 12
+  difficulties: [easy, medium, hard, extreme]
+  final_eval: true
+  final_episodes: 25
+  final_difficulties: [easy, medium, hard, extreme]

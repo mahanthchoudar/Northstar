@@ -1,0 +1,48 @@
+# Apple Silicon: keep the learner on the CPU (small MLP) and farm the simulator
+# out to 16 worker processes. Run `northstar-benchmark` on your machine before
+# changing these numbers.
+run_name: applesilicon-16env
+run_dir: runs
+seed: 31
+device: cpu
+benchmark_device: false
+torch_threads: 2
+num_envs: 16
+vec_backend: subprocess
+iterations: 600
+rollout_length: 192
+checkpoint_interval: 20
+keep_checkpoints: 5
+log_level: info
+
+env:
+  dt: 0.1
+  substeps: 4
+  max_steps: 600
+  map:
+    difficulty: medium
+    width: 64.0
+    height: 64.0
+  observation:
+    num_rays: 24
+    sensor_range: 30.0
+    ray_fov_deg: 220.0
+
+ppo:
+  hidden_sizes: [128, 128]
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  entropy_coef: 0.01
+  epochs: 4
+  minibatch_size: 512
+  target_kl: 0.03
+
+eval:
+  enabled: true
+  interval: 20
+  episodes: 12
+  difficulties: [easy, medium]
+  final_eval: true
+  final_episodes: 12
+  final_difficulties: [easy, medium, hard, extreme]

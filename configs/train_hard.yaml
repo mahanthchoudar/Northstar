@@ -1,0 +1,45 @@
+# Harder task: maze maps with loops, longer episodes, more updates.
+run_name: hard-maze
+run_dir: runs
+seed: 21
+device: auto
+benchmark_device: true
+num_envs: 8
+vec_backend: serial
+iterations: 600
+rollout_length: 256
+checkpoint_interval: 25
+keep_checkpoints: 5
+log_level: info
+
+env:
+  max_steps: 800
+  map:
+    difficulty: hard
+    width: 64.0
+    height: 64.0
+    maze_cells: 7
+    open_ratio: 0.25
+  observation:
+    num_rays: 24
+    sensor_range: 30.0
+    ray_fov_deg: 220.0
+
+ppo:
+  hidden_sizes: [128, 128]
+  learning_rate: 0.0003
+  gamma: 0.995
+  gae_lambda: 0.95
+  entropy_coef: 0.01
+  epochs: 4
+  minibatch_size: 512
+  target_kl: 0.03
+
+eval:
+  enabled: true
+  interval: 20
+  episodes: 10
+  difficulties: [hard, extreme]
+  final_eval: true
+  final_episodes: 10
+  final_difficulties: [easy, medium, hard, extreme]

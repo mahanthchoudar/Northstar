@@ -1,0 +1,61 @@
+# Default experiment: medium difficulty, 8 environments, PPO.
+# All keys not listed here fall back to the documented defaults in
+# northstar/config.py (see CONFIGURATION.md).
+run_name: default-medium
+run_dir: runs
+seed: 7
+device: auto
+benchmark_device: true
+num_envs: 8
+vec_backend: serial
+iterations: 400
+rollout_length: 256
+checkpoint_interval: 20
+keep_checkpoints: 5
+log_level: info
+
+env:
+  dt: 0.1
+  substeps: 4
+  max_steps: 600          # 60 simulated seconds per episode
+  map:
+    difficulty: medium    # scatter obstacles, >=24 m start-goal distance
+    width: 64.0
+    height: 64.0
+  observation:
+    num_rays: 24
+    sensor_range: 30.0
+    ray_fov_deg: 220.0
+  reward:
+    progress_scale: 2.0
+    goal_bonus: 20.0
+    collision_penalty: 20.0
+    timeout_penalty: 12.0
+    step_penalty: 0.01
+    idle_penalty: 0.02
+    stagnation_penalty: 0.5
+    stagnation_window: 25
+
+ppo:
+  hidden_sizes: [128, 128]
+  activation: tanh
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_coef: 0.5
+  entropy_coef: 0.01
+  epochs: 4
+  minibatch_size: 512
+  max_grad_norm: 0.5
+  target_kl: 0.03
+  lr_schedule: constant
+
+eval:
+  enabled: true
+  interval: 10
+  episodes: 12
+  difficulties: [easy, medium]
+  final_eval: true
+  final_episodes: 12
+  final_difficulties: [easy, medium, hard, extreme]
